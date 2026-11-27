@@ -2,8 +2,8 @@
 
 Runner educativo 2D hecho con **Phaser 3**. Eres un chasqui que lleva un quipu desde Tumipamba hasta Quitu, y **respondes preguntas sobre Ecuador con la altura de tu salto**.
 
-- ▶ **Jugar:** https://2026b-sof-jueg-gr3.github.io/guachamin-darwin-jueg-gr3/juego/
-- 🌐 **Landing:** https://2026b-sof-jueg-gr3.github.io/guachamin-darwin-jueg-gr3/
+- ▶ **Jugar:** https://darwinmgq98.github.io/chasqui-guachamin-jueg-gr3/juego/
+- 🌐 **Landing:** https://darwinmgq98.github.io/chasqui-guachamin-jueg-gr3/
 - 🎮 **itch.io:** https://darwin-guachamin.itch.io/chasqui-mensajero-del-qhapaq-nan
 - 📄 **GDD:** [GDD.md](GDD.md)
 

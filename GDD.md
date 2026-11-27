@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **▶ Jugar** | https://2026b-sof-jueg-gr3.github.io/guachamin-darwin-jueg-gr3/juego/ |
-| **Landing page** | https://2026b-sof-jueg-gr3.github.io/guachamin-darwin-jueg-gr3/ |
+| **▶ Jugar** | https://darwinmgq98.github.io/chasqui-guachamin-jueg-gr3/juego/ |
+| **Landing page** | https://darwinmgq98.github.io/chasqui-guachamin-jueg-gr3/ |
 | **itch.io** | https://darwin-guachamin.itch.io/chasqui-mensajero-del-qhapaq-nan |
-| **Repositorio** | https://github.com/2026B-Sof-Jueg-Gr3/guachamin-darwin-jueg-gr3 |
+| **Repositorio** | https://github.com/DarwinMGQ98/chasqui-guachamin-jueg-gr3 |
 
 ![Menú principal](docs/menu.png)
 
@@ -241,7 +241,7 @@ flowchart LR
 | Arte | Gráficos procedurales en código (`Phaser.Graphics`) |
 | Audio | Web Audio API (sintetizador propio, clases `Sfx` y `Music`) |
 | Web | HTML5 + CSS3 (landing sin dependencias) |
-| Repositorio | GitHub · `2026B-Sof-Jueg-Gr3/guachamin-darwin-jueg-gr3` |
+| Repositorio | GitHub · `DarwinMGQ98/chasqui-guachamin-jueg-gr3` |
 | Despliegue | GitHub Pages (rama `main`) + **GitHub Actions** → itch.io con `butler` (CI/CD) |
 | Pruebas | Playwright (bot que juega solo y valida carriles, niveles y errores de consola) |
 
