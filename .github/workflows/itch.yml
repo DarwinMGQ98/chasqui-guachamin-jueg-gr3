@@ -1,0 +1,40 @@
+# CI/CD: cada push a main que toque /juego publica el juego en itch.io con butler.
+# Requisito: secreto del repo BUTLER_CREDENTIALS = API key de itch.io
+# (https://itch.io/user/settings/api-keys). Sin el secreto, el job solo avisa y no falla.
+name: Publicar en itch.io
+
+on:
+  push:
+    branches: [main]
+    paths: ['juego/**', '.github/workflows/itch.yml']
+  workflow_dispatch:
+
+jobs:
+  itch:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.BUTLER_CREDENTIALS != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar build
+        run: |
+          test -f juego/index.html
+          test -f juego/game.js
+          test -f juego/lib/phaser.min.js
+          echo "Build OK: $(du -sh juego | cut -f1)"
+
+      - name: Aviso si falta la API key
+        if: env.HAS_KEY != 'true'
+        run: echo "::warning::Falta el secreto BUTLER_CREDENTIALS; se omite la publicación en itch.io."
+
+      - name: Publicar con butler
+        if: env.HAS_KEY == 'true'
+        uses: josephbmanley/butler-publish-itchio-action@master
+        env:
+          BUTLER_CREDENTIALS: ${{ secrets.BUTLER_CREDENTIALS }}
+          CHANNEL: html5
+          ITCH_GAME: chasqui-mensajero-del-qhapaq-nan
+          ITCH_USER: darwin-guachamin
+          PACKAGE: juego
+          VERSION: ${{ github.sha }}

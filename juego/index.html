@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chasqui: Mensajero del Qhapaq Ñan · Jugar</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #1e2a3a; overflow: hidden; }
+    #game { width: 100vw; height: 100vh; }
+    #back { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 10; font: 13px "Trebuchet MS", sans-serif;
+            color: #f2b134; text-decoration: none; background: rgba(30,42,58,.7); padding: 4px 10px; border-radius: 6px; opacity: .7; }
+    #back:hover { opacity: 1; }
+  </style>
+</head>
+<body>
+  <a id="back" href="../">← Volver a la página del juego</a>
+  <div id="game"></div>
+  <script>if (window.top !== window.self) document.getElementById('back').remove();</script>
+  <script src="lib/phaser.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

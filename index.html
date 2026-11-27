@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chasqui: Mensajero del Qhapaq Ñan</title>
+  <meta name="description" content="Runner educativo 2D hecho con Phaser 3: lleva el quipu por el Qhapaq Ñan y responde saltando.">
+  <style>
+    :root {
+      --inti: #f2b134; --terracota: #c8553d; --verde: #3a7d44; --noche: #1e2a3a;
+      --crema: #f4e9d8; --piedra: #8d7b68; --turquesa: #2a9d8f;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Trebuchet MS", Verdana, sans-serif; color: var(--crema); background: var(--noche); line-height: 1.55; }
+    a { color: var(--inti); }
+    /* Franja de tocapus (motivo textil andino) */
+    .tocapu { height: 18px; background:
+      repeating-linear-gradient(90deg, var(--terracota) 0 18px, var(--inti) 18px 36px, var(--verde) 36px 54px, var(--crema) 54px 72px); }
+    header.hero { position: relative; min-height: 88vh; display: grid; place-items: center; text-align: center; padding: 48px 20px 80px; overflow: hidden;
+      background: linear-gradient(180deg, #5a9bc4 0%, #bfe1ef 62%, #7a5236 62%, #6a4630 100%); }
+    .sun { position: absolute; top: 60px; right: 12%; width: 120px; height: 120px; border-radius: 50%; background: var(--inti);
+      box-shadow: 0 0 0 22px rgba(242,177,52,.25), 0 0 80px rgba(242,177,52,.8); animation: pulse 4s ease-in-out infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 32px rgba(242,177,52,.15), 0 0 120px rgba(242,177,52,.9); } }
+    .mount { position: absolute; bottom: 38%; left: 0; width: 100%; height: 34%;
+      clip-path: polygon(0 100%, 0 60%, 10% 30%, 18% 55%, 30% 8%, 40% 50%, 52% 20%, 64% 58%, 76% 4%, 88% 45%, 100% 25%, 100% 100%);
+      background: linear-gradient(180deg, #f5f7fa 0 12%, #6d7466 12%); }
+    .card { position: relative; z-index: 2; max-width: 820px; background: rgba(30,42,58,.86); border: 3px solid var(--inti); border-radius: 14px; padding: 34px 30px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+    h1 { margin: 0; font-size: clamp(2.6rem, 8vw, 5rem); letter-spacing: 6px; color: var(--inti); text-shadow: 4px 4px 0 var(--terracota); }
+    .subtitle { margin: 4px 0 18px; font-size: 1.35rem; }
+    .logline { font-size: 1.12rem; font-style: italic; margin: 0 auto 26px; max-width: 640px; }
+    .play { display: inline-block; font-size: 2rem; font-weight: 800; letter-spacing: 4px; padding: 20px 64px; color: var(--noche); text-decoration: none;
+      background: var(--inti); border-radius: 12px; border: 4px solid var(--crema); box-shadow: 0 8px 0 var(--terracota);
+      transition: transform .12s, box-shadow .12s; animation: bob 1.6s ease-in-out infinite; }
+    .play:hover { transform: translateY(4px); box-shadow: 0 4px 0 var(--terracota); animation: none; }
+    @keyframes bob { 50% { transform: translateY(-5px); } }
+    .links { margin-top: 22px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .links a { text-decoration: none; padding: 8px 16px; border: 2px solid var(--inti); border-radius: 8px; }
+    .links a:hover { background: var(--inti); color: var(--noche); }
+    main { max-width: 1080px; margin: 0 auto; padding: 30px 20px 60px; }
+    section { margin: 44px 0; }
+    h2 { color: var(--inti); font-size: 1.8rem; border-bottom: 3px dashed var(--terracota); padding-bottom: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .feature { background: #26364a; border-left: 6px solid var(--turquesa); border-radius: 10px; padding: 18px; }
+    .feature:nth-child(2) { border-color: var(--inti); } .feature:nth-child(3) { border-color: var(--terracota); } .feature:nth-child(4) { border-color: var(--verde); }
+    .feature h3 { margin: 0 0 6px; }
+    .lanes { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; align-items: center; }
+    .gate { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-left: 14px solid var(--piedra); border-right: 14px solid var(--piedra); border-top: 14px solid var(--piedra); max-width: 240px; margin: auto; }
+    .gate div { padding: 12px; text-align: center; font-weight: bold; border-radius: 4px; }
+    .alto { background: var(--turquesa); } .medio { background: var(--inti); color: var(--noche); } .suelo { background: var(--terracota); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border-bottom: 1px solid #3a4a5e; text-align: left; }
+    th { color: var(--inti); }
+    kbd { background: var(--crema); color: var(--noche); border-radius: 4px; padding: 2px 7px; font-weight: bold; box-shadow: 0 2px 0 var(--piedra); }
+    .rating { display: flex; gap: 20px; align-items: center; background: #26364a; border-radius: 12px; padding: 20px; }
+    .esrb { flex: 0 0 96px; height: 124px; background: #fff; color: #000; border: 4px solid #000; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; }
+    .esrb span { font-size: 3.4rem; line-height: 1; } .esrb small { font-size: .62rem; letter-spacing: 1px; }
+    .honor li { margin-bottom: 8px; }
+    footer { text-align: center; padding: 26px; background: #16202d; font-size: .92rem; }
+    @media (max-width: 700px) { .lanes { grid-template-columns: 1fr; } .rating { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+  <div class="tocapu"></div>
+  <header class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="mount" aria-hidden="true"></div>
+    <div class="card">
+      <h1>CHASQUI</h1>
+      <p class="subtitle">Mensajero del Qhapaq Ñan</p>
+      <p class="logline">“Año 1500. Un joven chasqui debe llevar el quipu del Inca desde Tumipamba hasta Quitu, cruzando valles, páramos y volcanes, donde cada tambo del camino lo pone a prueba: la respuesta correcta no se dice, se salta.”</p>
+      <a class="play" href="juego/">▶ JUGAR</a>
+      <div class="links">
+        <a href="https://darwin-guachamin.itch.io/chasqui-mensajero-del-qhapaq-nan" target="_blank" rel="noopener">itch.io</a>
+        <a href="https://github.com/2026B-Sof-Jueg-Gr3/guachamin-darwin-jueg-gr3" target="_blank" rel="noopener">Código en GitHub</a>
+        <a href="https://github.com/2026B-Sof-Jueg-Gr3/guachamin-darwin-jueg-gr3/blob/main/GDD.md" target="_blank" rel="noopener">Game Design Document</a>
+      </div>
+    </div>
+  </header>
+  <div class="tocapu"></div>
+
+  <main>
+    <section>
+      <h2>Características</h2>
+      <div class="grid">
+        <div class="feature"><h3>🏃 Runner andino</h3>Corre sin parar por el Qhapaq Ñan con salto, doble salto y caída rápida.</div>
+        <div class="feature"><h3>❓ Responde saltando</h3>Cada arco inca trae una pregunta sobre Ecuador. Tu altura al cruzarlo es tu respuesta.</div>
+        <div class="feature"><h3>🏔️ 3 niveles</h3>Valle de Tumipamba, Páramo del Chimborazo y Faldas del Cotopaxi, cada uno más rápido.</div>
+        <div class="feature"><h3>🪢 Quipus y cóndores</h3>Recoge quipus para sumar puntos y esquiva rocas y cóndores para conservar tus 3 vidas.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cómo se juega</h2>
+      <div class="lanes">
+        <div class="gate" aria-label="Ejemplo de arco con tres respuestas">
+          <div class="alto">⇈ ALTO · doble salto</div>
+          <div class="medio">↑ MEDIO · un salto</div>
+          <div class="suelo">— SUELO · no saltes</div>
+        </div>
+        <table>
+          <tr><th>Acción</th><th>Teclado</th><th>Móvil</th></tr>
+          <tr><td>Saltar / doble salto</td><td><kbd>Espacio</kbd> <kbd>↑</kbd> <kbd>W</kbd></td><td>Toque (x2)</td></tr>
+          <tr><td>Caída rápida</td><td><kbd>↓</kbd> <kbd>S</kbd></td><td>—</td></tr>
+          <tr><td>Pausa</td><td><kbd>P</kbd> <kbd>Esc</kbd></td><td>—</td></tr>
+          <tr><td>Música on/off</td><td><kbd>M</kbd></td><td>—</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>El alma del juego</h2>
+      <p><strong>Resonancia ludonarrativa:</strong> el chasqui era el sistema de comunicación del Tahuantinsuyo; su trabajo era correr y entregar información exacta. Por eso aquí el conocimiento no se responde con un menú que detiene la partida: se responde <em>con el cuerpo del corredor</em>. Equivocarse cuesta una vida, igual que un mensaje mal entregado, y después de cada arco el juego muestra la respuesta correcta para que el jugador aprenda mientras corre.</p>
+    </section>
+
+    <section>
+      <h2>Clasificación creativa</h2>
+      <div class="rating">
+        <div class="esrb"><span>E</span><small>EVERYONE</small></div>
+        <p><strong>E · Apto para todo humano con piernas imaginarias.</strong> Contiene rocas maleducadas, cóndores con poca paciencia y preguntas de historia que podrían provocar orgullo patrio. Sin violencia: el único daño es al ego cuando confundes el Cotopaxi con el Chimborazo.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Muro de Honor</h2>
+      <ul class="honor">
+        <li><strong>Diseño, programación, arte y audio:</strong> Darwin Mario Guachamín Quingaluisa.</li>
+        <li><strong>Motor:</strong> <a href="https://phaser.io" target="_blank" rel="noopener">Phaser 3</a> (licencia MIT, Phaser Studio Inc.).</li>
+        <li><strong>Arte:</strong> todos los sprites, montañas y el camino se dibujan por código en tiempo de ejecución (obra original, CC0).</li>
+        <li><strong>Música y efectos:</strong> sintetizados en vivo con la Web Audio API sobre una escala pentatónica andina (obra original, CC0).</li>
+        <li><strong>Inspiración histórica:</strong> el Qhapaq Ñan, Patrimonio Mundial de la UNESCO (2014).</li>
+        <li><strong>Curso:</strong> Desarrollo de Videojuegos ISWD823 · 2026B GR3 · Escuela Politécnica Nacional.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="tocapu"></div>
+  <footer>© 2026 Darwin Guachamín · Chasqui: Mensajero del Qhapaq Ñan · Hecho con Phaser 3 y desplegado con GitHub Pages + GitHub Actions</footer>
+</body>
+</html>
